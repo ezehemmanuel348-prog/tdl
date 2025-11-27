@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.tailwindcss.com"></script>
+     <script>tailwind.config = {
+        darkMode: "class"
+      }</script>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white">
+    <header class=" flex relative m-5 p-4  items-center justify-center h-40 bg-[url('./images/todoimages/header.jpg')] bg-cover bg-center dark:bg-[url('./images/todoimages/darkheader.jpg')]  ">
+       
+        <div class="">
+        <p class="text-white text-xl mb-4">T O D O</p>
+        <input id="inputtodo" class="border-black border rounded p-2 w-80 dark:bg-gray-800" type="text" placeholder="Create a new todo">
+         <div id="list" class="absolute hidden rounded p-2 shadow w-80">
+        <div id="todolist" class="bg-white dark:bg-gray-800 mt-3   "></div>
+          <div class="flex space-x-2 p-2 bg-white dark:bg-gray-800 text-gray-400">
+                <button id="all">All</button>
+                <button id="active">Active</button>
+                <button id="completed">Completed</button>
+                <button id="cleartodo">Clear Completed</button>
+            </div>
+        </div>
+        </div>
+         <button id="toggletheme" class="p-2 mb-10 " ><svg fill="#000000" height="30px" width="30px" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60 60" 
+            xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M42,12H18C8.075,12,0,20.075,0,30s8.075,18,18,18h24c9.925,0,18-8.075,18-18S51.925,12,42,12z M42,46H18 C9.178,46,2,38.822,2,30s7.178-16,16-16h24c8.822,0,16,7.178,16,16S50.822,46,42,46z"></path> <path d="M18,17c-7.168,0-13,5.832-13,13s5.832,13,13,13s13-5.832,13-13S25.168,17,18,17z M18,41c-6.065,0-11-4.935-11-11 s4.935-11,11-11s11,4.935,11,11S24.065,41,18,41z"></path> <path d="M48.293,25.293L41,32.586l-3.293-3.293c-0.391-0.391-1.023-0.391-1.414,0s-0.391,1.023,0,1.414l4,4 C40.488,34.902,40.744,35,41,35s0.512-0.098,0.707-0.293l8-8c0.391-0.391,0.391-1.023,0-1.414S48.684,24.902,48.293,25.293z"></path> </g> </g></svg></button>
+    </header>
+    
+    <script>
+      
+        const toggletheme = document.documentElement;
+         document.getElementById("toggletheme").addEventListener("click", ()=> {
+            toggletheme.classList.toggle("dark");
+        })
+const todoItem = document.getElementById("inputtodo");
+const todoList = document.getElementById("todolist");
+let toDo = [];
+let dragtarget = null;
+todoItem.addEventListener("keydown",(event)=> {
+    if (event.key === "Enter") {
+        document.getElementById("list").classList.remove("hidden");
+        toDo.push(todoItem.value);
+        todoList.innerHTML += `<p draggable="true" class="todotask p-0.5 ml-2"><input type= "checkbox"  class="w-3 h-3 rounded rounded-full"> ${todoItem.value}  </p> ` ;
+        todoItem.value = "";
+
+        const movetodo = document.querySelectorAll(".todotask");
+
+movetodo.forEach (item => {item.addEventListener("dragstart",(e)=> {dragtarget = e.target;})
+item.addEventListener("dragend", (e)=> {dragtarget = null;} )
+todoList.addEventListener('dragover', (e)=> {
+  e.preventDefault();
+  const target = e.target.closest("p");
+  if ( target && target !== dragtarget) {
+    todoList.insertBefore(dragtarget,target);
+  }
+  else {
+    todoList.appendChild (dragtarget);
+  }
+});
+
+}
+)
+    }
+    
+})
+
+
+
+document.getElementById("all").addEventListener("click", ()=> {
+    const checkboxes = document.querySelectorAll("input[type=checkbox]");
+    checkboxes.forEach(checkbox => {
+   if (checkbox.checked) {
+     checkbox.parentElement.classList.remove("hidden");
+   }
+   else{checkbox.parentElement.classList.remove("hidden");}
+});
+}) 
+
+document.getElementById("active").addEventListener("click", ()=> {
+    const checkboxes = document.querySelectorAll("input[type=checkbox]");
+ checkboxes.forEach(checkbox => {
+   if (checkbox.checked) {
+     checkbox.parentElement.classList.add("hidden");
+   }
+   else {
+     checkbox.parentElement.classList.remove("hidden");
+   }
+ });
+})
+document.getElementById("completed").addEventListener("click", ()=> {
+    const checkboxes = document.querySelectorAll("input[type=checkbox]");
+ checkboxes.forEach(checkbox => {
+   if (checkbox.checked) {
+     checkbox.parentElement.classList.remove("hidden");
+   }
+   else{checkbox.parentElement.classList.add("hidden");}
+});
+})
+
+document.getElementById("cleartodo").addEventListener("click",() => {
+    const checkboxes = document.querySelectorAll("input[type=checkbox]");
+    checkboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+            checkbox.parentElement.remove();
+        }
+    });
+});
+
+
+
+</script>
+</body>
+
+</html>
